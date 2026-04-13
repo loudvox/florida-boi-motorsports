@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Florida Boi Motorsports//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:fbm-jax-2025@floridaboi
+DTSTAMP:20250301T160000Z
+DTSTART:20250315T220000Z
+DTEND:20250316T020000Z
+SUMMARY:Sunset Strip Meet
+DESCRIPTION:Florida Boi Motorsports meet in Jacksonville.
+LOCATION:Baymeadows Town Center\, Jacksonville\, FL
+URL:https://floridaboi-motorsports.com/
+END:VEVENT
+END:VCALENDAR

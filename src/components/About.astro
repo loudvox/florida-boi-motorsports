@@ -1,0 +1,68 @@
+y---
+---
+
+<section
+  id="about"
+  class="scroll-mt-36 border-t border-white/5 bg-bg px-4 py-20 sm:px-6 lg:px-8"
+  aria-labelledby="about-heading"
+>
+  <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-[0.25em] text-teal">Who we are</p>
+      <h2 id="about-heading" class="mt-3 font-display text-4xl text-cream sm:text-5xl">
+        More Than Motors. It&apos;s a Movement.
+      </h2>
+      <div class="mt-6 space-y-4 text-base leading-relaxed text-cream/90">
+        <p>
+          Florida Boi Motorsports started as late-night runs on I-95 and weekend meets in empty lots
+          — a place where the heat, the highways, and the hustle feel like home. We&apos;re not a
+          showroom flex; we&apos;re the people who show up with tools in the trunk and respect in
+          the lane.
+        </p>
+        <p>
+          From Jacksonville to Miami, we build bridges between crews, photographers, and families
+          who love loud exhaust notes and louder laughs. If you&apos;re about community first and
+          good vibes only, you already belong here.
+        </p>
+        <p>
+          Pull up, say what&apos;s up, and let&apos;s keep Florida car culture loud, proud, and
+          welcoming — sunburn optional, passion required.
+        </p>
+      </div>
+    </div>
+
+    <div class="relative">
+      <div
+        class="absolute right-0 -bottom-3 h-full w-full rounded-lg border border-orange/40 bg-gradient-to-br from-orange/20 to-transparent sm:-right-3"
+        aria-hidden="true"
+      ></div>
+      <div class="relative aspect-[6/7] overflow-hidden rounded-lg border border-orange/50 shadow-2xl shadow-black/40 sm:aspect-[5/6]">
+        <img
+          src="/about-img.jpg"
+          alt="Members of Florida Boi Motorsports gathered at a Florida car meet"
+          class="h-full w-full object-cover object-center"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto mt-16 grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {[
+      { icon: '🔶', label: 'Community First' },
+      { icon: '🔶', label: 'Florida Proud' },
+      { icon: '🔶', label: 'Built Not Bought' },
+      { icon: '🔶', label: 'Respect the Streets' },
+    ].map((item) => (
+      <div
+        class="flex items-center gap-3 rounded-lg border border-white/10 bg-surface/80 px-4 py-4 shadow-inner shadow-black/20"
+      >
+        <span class="text-2xl" aria-hidden="true">
+          {item.icon}
+        </span>
+        <span class="font-semibold tracking-wide text-cream">{item.label}</span>
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #1a1a12;
+  --color-surface: #252518;
+  --color-cream: #f0e8c8;
+  --color-orange: #e8832a;
+  --color-teal: #2ecfcf;
+  --color-coral: #e83a5a;
+  --color-muted: #8a8a70;
+  --font-display: "Bebas Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-bg font-body text-cream antialiased;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-orange;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 300;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    @apply rounded-md bg-orange px-4 py-2 font-semibold text-bg shadow-lg;
+  }
+}

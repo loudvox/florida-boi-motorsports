@@ -1,0 +1,59 @@
+---
+// Replace this file to update hero background: public/hero-bg.jpg
+---
+
+<section
+  id="home"
+  class="relative flex min-h-screen flex-col justify-center overflow-hidden px-4 pb-16 pt-32 sm:px-6 sm:pt-36 lg:px-8 lg:pt-40"
+  aria-labelledby="hero-heading"
+>
+  <div class="absolute inset-0">
+    <img
+      src="/hero-bg.jpg"
+      alt="Florida Boi Motorsports hero — car culture and community"
+      class="h-full w-full object-cover"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-bg/80 via-bg/70 to-bg"></div>
+  </div>
+
+  <div class="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center text-center">
+    <p class="mb-4 text-xs font-semibold uppercase tracking-[0.35em] text-teal sm:text-sm">
+      Florida Boi Motorsports
+    </p>
+    <h1 id="hero-heading" class="font-display text-5xl leading-[0.95] text-cream sm:text-6xl md:text-7xl lg:text-[5.5rem]">
+      Built for the Culture.
+    </h1>
+    <p class="mt-6 max-w-2xl text-base leading-relaxed text-cream/85 sm:text-lg">
+      Florida&apos;s home for car meets, motorsports events, and the community that drives it — from
+      Jacksonville to Miami, we roll together.
+    </p>
+    <div class="mt-10 flex w-full flex-col items-stretch justify-center gap-4 sm:max-w-lg sm:flex-row sm:items-center">
+      <a
+        href="#events"
+        class="inline-flex min-h-[48px] min-w-[44px] items-center justify-center rounded-md bg-orange px-8 py-3 text-center font-semibold text-bg shadow-lg shadow-orange/20 transition hover:bg-orange/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+      >
+        See Our Events
+      </a>
+      <a
+        href="#gallery"
+        class="inline-flex min-h-[48px] min-w-[44px] items-center justify-center rounded-md border-2 border-cream px-8 py-3 text-center font-semibold text-cream transition hover:border-orange hover:text-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+      >
+        View Gallery
+      </a>
+    </div>
+  </div>
+
+  <a
+    href="#about"
+    class="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-cream/70 transition hover:text-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+    aria-label="Scroll to About section"
+  >
+    <span class="text-xs uppercase tracking-[0.2em]">Scroll</span>
+    <span class="block h-8 w-5 rounded-full border border-cream/40 p-1">
+      <span class="mx-auto block h-2 w-1 animate-bounce rounded-full bg-orange"></span>
+    </span>
+  </a>
+</section>

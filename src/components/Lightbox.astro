@@ -1,0 +1,83 @@
+---
+
+---
+
+<dialog
+  id="lightbox-dialog"
+  class="fixed inset-0 z-[200] m-0 h-dvh w-dvw max-h-none max-w-none border-0 bg-transparent p-0 backdrop:bg-black/85"
+  aria-label="Expanded gallery image"
+>
+  <div
+    id="lightbox-backdrop"
+    class="flex h-full w-full items-center justify-center p-4 sm:p-8"
+  >
+    <button
+      type="button"
+      id="lightbox-close"
+      class="absolute right-4 top-4 z-10 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-white/20 bg-bg/80 px-4 text-sm font-semibold text-cream backdrop-blur transition hover:border-orange hover:text-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+    >
+      Close
+    </button>
+    <figure class="relative mx-auto max-h-[90vh] max-w-[min(1200px,92vw)]">
+      <img id="lightbox-image" src="" alt="" class="max-h-[90vh] w-auto max-w-full rounded-md object-contain shadow-2xl" />
+      <figcaption id="lightbox-caption" class="mt-3 text-center text-sm text-cream/80"></figcaption>
+    </figure>
+  </div>
+</dialog>
+
+<script is:inline>
+  (function () {
+    const dialog = document.getElementById('lightbox-dialog');
+    const img = document.getElementById('lightbox-image');
+    const caption = document.getElementById('lightbox-caption');
+    const closeBtn = document.getElementById('lightbox-close');
+    if (!dialog || !img || !closeBtn) return;
+
+    function openLightbox(fullSrc, altText) {
+      img.src = fullSrc;
+      img.alt = altText || '';
+      if (caption) caption.textContent = altText || '';
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      }
+    }
+
+    function closeLightbox() {
+      if (typeof dialog.close === 'function') {
+        dialog.close();
+      }
+      img.removeAttribute('src');
+      img.alt = '';
+      if (caption) caption.textContent = '';
+    }
+
+    function onClick(e) {
+      const target = e.target.closest('[data-lightbox]');
+      if (!target) return;
+      const full = target.getAttribute('data-full');
+      const alt = target.getAttribute('data-alt') || '';
+      if (!full) return;
+      openLightbox(full, alt);
+    }
+
+    document.addEventListener('click', onClick);
+
+    closeBtn.addEventListener('click', closeLightbox);
+
+    const backdrop = document.getElementById('lightbox-backdrop');
+    backdrop?.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeLightbox();
+    });
+
+    dialog.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dialog.open) {
+        closeLightbox();
+      }
+    });
+  })();
+</script>

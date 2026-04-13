@@ -1,0 +1,65 @@
+---
+interface Props {
+  dateBadge: string;
+  title: string;
+  locationLabel: string;
+  description: string;
+  mapsUrl: string;
+  calendarUrl: string;
+  icsHref: string;
+}
+
+const { dateBadge, title, locationLabel, description, mapsUrl, calendarUrl, icsHref } = Astro.props;
+---
+
+<article
+  class="group relative flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-surface shadow-lg shadow-black/30 transition hover:border-orange/40 hover:shadow-orange/10"
+>
+  <div
+    class="absolute left-4 top-4 z-10 rounded-md bg-orange px-3 py-1 text-xs font-bold uppercase tracking-wide text-bg shadow"
+  >
+    {dateBadge}
+  </div>
+
+  <div class="flex flex-1 flex-col gap-3 p-6 pt-14">
+    <h3 class="font-display text-3xl leading-none text-cream sm:text-4xl">{title}</h3>
+    <p class="flex items-start gap-2 text-sm text-cream/85">
+      <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/5 text-orange" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true">
+          <path
+            d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 7a2.5 2.5 0 0 1 0 4.5z"
+          ></path>
+        </svg>
+      </span>
+      <span>{locationLabel}</span>
+    </p>
+    <p class="text-sm leading-relaxed text-muted">{description}</p>
+    <div class="mt-auto flex flex-col gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">
+      <a
+        href={mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-[44px] items-center justify-center rounded-md border border-orange/40 px-4 py-2 text-sm font-semibold text-orange transition hover:bg-orange hover:text-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+      >
+        Get Directions
+      </a>
+      <div class="flex flex-wrap gap-3 text-sm">
+        <a
+          href={calendarUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[44px] items-center text-teal underline-offset-4 transition hover:text-cream hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
+        >
+          Add to Google Calendar
+        </a>
+        <a
+          href={icsHref}
+          download
+          class="inline-flex min-h-[44px] items-center text-cream/80 underline-offset-4 transition hover:text-orange hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+        >
+          Download .ics
+        </a>
+      </div>
+    </div>
+  </div>
+</article>

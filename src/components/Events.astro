@@ -1,0 +1,76 @@
+---
+import EventCard from './EventCard.astro';
+
+const events = [
+  {
+    dateBadge: 'Mar 15',
+    title: 'Sunset Strip Meet',
+    locationLabel: 'Baymeadows Town Center — Jacksonville, FL',
+    description:
+      'Bring your build, your camera, and your crew. Chill vibes, local food trucks, and plenty of room to talk shop before the streetlights hum on.',
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Baymeadows+Town+Center+Jacksonville+FL',
+    calendarUrl:
+      'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sunset%20Strip%20Meet&dates=20250315T220000Z/20250316T020000Z&details=Florida%20Boi%20Motorsports%20meet%20in%20Jacksonville.&location=Baymeadows%20Town%20Center%2C%20Jacksonville%2C%20FL',
+    icsHref: '/calendar/jacksonville-sunset.ics',
+  },
+  {
+    dateBadge: 'Apr 5',
+    title: 'I-4 After Dark',
+    locationLabel: 'Camping World Stadium lot — Orlando, FL',
+    description:
+      'Central Florida pulls up for a night of stance, muscle, and imports. Good lighting for rollers, great energy for newcomers — leave the drama at home.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Camping+World+Stadium+Orlando+FL',
+    calendarUrl:
+      'https://calendar.google.com/calendar/render?action=TEMPLATE&text=I-4%20After%20Dark&dates=20250405T230000Z/20250406T030000Z&details=Florida%20Boi%20Motorsports%20meet%20in%20Orlando.&location=Camping%20World%20Stadium%2C%20Orlando%2C%20FL',
+    icsHref: '/calendar/orlando-i4.ics',
+  },
+  {
+    dateBadge: 'May 10',
+    title: 'Bay Breeze Showdown',
+    locationLabel: 'Water Street Plaza — Tampa, FL',
+    description:
+      'Salt air, sunset reflections, and rows of clean builds along the bay. Family-friendly stroll, photographer-friendly corners, Florida heat included.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Water+Street+Tampa+FL',
+    calendarUrl:
+      'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bay%20Breeze%20Showdown&dates=20250510T210000Z/20250511T010000Z&details=Florida%20Boi%20Motorsports%20meet%20in%20Tampa.&location=Water%20Street%20Plaza%2C%20Tampa%2C%20FL',
+    icsHref: '/calendar/tampa-bay.ics',
+  },
+];
+---
+
+<section
+  id="events"
+  class="scroll-mt-36 border-t border-white/5 bg-bg px-4 py-20 sm:px-6 lg:px-8"
+  aria-labelledby="events-heading"
+>
+  <div class="mx-auto max-w-7xl">
+    <p class="text-sm font-semibold uppercase tracking-[0.25em] text-teal">Upcoming events</p>
+    <h2 id="events-heading" class="mt-3 font-display text-4xl text-cream sm:text-5xl">
+      Find Us on the Streets.
+    </h2>
+    <p class="mt-4 max-w-2xl text-base text-muted">
+      Real cities, real lots, real people. Dates can move with weather — always check Stories before
+      you roll out.
+    </p>
+
+    <div class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {events.map((event) => (
+        <EventCard {...event} />
+      ))}
+    </div>
+
+    <p class="mt-12 max-w-3xl text-sm leading-relaxed text-muted">
+      No upcoming events? Follow us on Instagram for last-minute announcements, pop-up meets, and
+      the kind of Florida weather pivots we all know too well.{' '}
+      <a
+        href="https://www.instagram.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-semibold text-teal underline-offset-4 transition hover:text-cream hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
+      >
+        @floridaboi_motorsports
+      </a>
+    </p>
+  </div>
+</section>
